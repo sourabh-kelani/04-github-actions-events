@@ -1,0 +1,51 @@
+name: 02 Expressions, Variables, and Contexts Demo
+on:
+  push:
+    branches:
+      - main
+      - feature/*
+
+env:
+  MY_VARIABLE: "Hello, World!"
+  ANOTHER_VARIABLE: "This is another variable."
+
+jobs:
+  demo-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Environment Variables
+        run: |
+          echo "MY_VARIABLE is $MY_VARIABLE"
+          echo "ANOTHER_VARIABLE is $ANOTHER_VARIABLE"
+
+          echo ""
+
+          echo "custom variables"
+          echo "Application name : $APP_NAME"
+
+          echo ""
+
+          echo "GitHub Contexts"
+          echo "Repository name: ${{ github.repository }}"  
+          echo "Event name: ${{ github.event_name }}"
+          echo "Actor: ${{ github.actor }}"
+          echo "Workflow: ${{ github.workflow }}"
+
+          echo ""
+          echo "Context vs Variables"
+          echo "Context Ref: ${{ github.ref }}"
+          echo "Variable Ref: $GITHUB_REF"
+
+          echo ""
+          echo "Expression Evaluation"
+          echo "Is this a push event? ${{ github.event_name == 'push' }}"
+          echo  "is main branch? ${{ github.ref == 'refs/heads/main' }}"
+          echo "Is feature branch? ${{ startsWith(github.ref, 'refs/heads/feature/') }}"
+      - name: Demonstrate feature branch condition
+        if: startsWith(github.ref, 'refs/heads/feature/')
+        run: |
+          echo "Feature branch detected"
+      - name: Demonstrate main branch condition
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Main branch detected"
