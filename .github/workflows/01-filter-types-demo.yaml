@@ -1,0 +1,39 @@
+name: 01 Production workflow trigger
+on:
+  push:
+    branches:
+      - "develop"
+      - "feature/*"
+
+    paths:
+      - "app/**"
+      - "docker/**"
+      - ".github/workflows/**"
+
+  pull_request:
+    types:
+      - "opened"
+      - "synchronize"
+      - "reopened"
+      - "closed"
+      - "ready_for_review"
+
+    branches:
+      - "main"
+
+    paths:
+      - "app/**"
+      - "docker/**"
+      - ".github/workflows/**"
+
+jobs:
+  validation-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print workflow context
+        run: |
+          echo "My Trigger event is ${{ github.event_name }} event"
+          echo "My Trigger action is ${{ github.event.action }} action"
+          echo "My Trigger branch is ${{ github.ref_name }} branch"
+          echo "My Trigger workflow is ${{ github.workflow }} workflow"
